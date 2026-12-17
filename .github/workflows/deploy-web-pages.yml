@@ -30,7 +30,7 @@ jobs:
 
       - name: Build web app
         env:
-          VITE_API_URL: ${{ secrets.VITE_API_URL || 'https://api.majogadgets.com' }}
+          VITE_API_URL: ${{ secrets.VITE_API_URL || 'https://backend-ogth.onrender.com' }}
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
           VITE_BASE_PATH: /
         run: |

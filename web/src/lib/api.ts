@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const PRODUCTION_BACKEND_URL = 'https://api.majogadgets.com'
+const PRODUCTION_BACKEND_URL = 'https://backend-ogth.onrender.com'
 const DEVELOPMENT_BACKEND_URL = 'http://localhost:8000'
 
 const resolveApiBaseUrl = () => {
