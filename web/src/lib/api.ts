@@ -5,10 +5,9 @@ const DEVELOPMENT_BACKEND_URL = 'http://localhost:8000'
 
 const resolveApiBaseUrl = () => {
   const configured = import.meta.env.VITE_API_URL
-  if (import.meta.env.PROD) return PRODUCTION_BACKEND_URL
   if (configured && configured.trim()) return configured.trim().replace(/\/+$/, '')
 
-  return DEVELOPMENT_BACKEND_URL
+  return import.meta.env.PROD ? PRODUCTION_BACKEND_URL : DEVELOPMENT_BACKEND_URL
 }
 
 export const BASE_URL = resolveApiBaseUrl()

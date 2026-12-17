@@ -13,22 +13,14 @@ import { sanitizeRichText } from '../lib/sanitizeRichText'
 
 const fmt = (n: string | number) => `UGX ${Number(n).toLocaleString()}`
 
-const getRequestId = (cause: unknown) => {
-  if (!axios.isAxiosError(cause)) return undefined
-  const requestId = cause.response?.headers?.['x-railway-request-id']
-  return typeof requestId === 'string' ? requestId : undefined
-}
-
 const getLoadError = (cause: unknown, resource: string) => {
   const detail = axios.isAxiosError(cause) && cause.response?.data?.detail
   const status = axios.isAxiosError(cause) ? cause.response?.status : undefined
-  const message = typeof detail === 'string'
+  return typeof detail === 'string'
     ? detail
     : status
       ? `Failed to load ${resource} (server returned ${status}).`
       : `Failed to load ${resource}.`
-  const requestId = getRequestId(cause)
-  return requestId ? `${message} Request ID: ${requestId}` : message
 }
 
 const getApiErrorDetails = (value: unknown): string[] => {
@@ -741,8 +733,7 @@ export default function TraderProducts() {
         : status
           ? `Failed to save product (server returned ${status}).`
           : 'Failed to save product.'
-      const requestId = getRequestId(cause)
-      setError(requestId ? `${message} Request ID: ${requestId}` : message)
+      setError(message)
     }
     finally { setSaving(false) }
   }
@@ -765,8 +756,7 @@ export default function TraderProducts() {
       const detail = axios.isAxiosError(cause) && cause.response?.data?.detail
       const status = axios.isAxiosError(cause) ? cause.response?.status : undefined
       const message = typeof detail === 'string' ? detail : status ? `Failed to delete product (server returned ${status}).` : 'Failed to delete product.'
-      const requestId = getRequestId(cause)
-      setError(requestId ? `${message} Request ID: ${requestId}` : message)
+      setError(message)
     } finally { setDeleting(null) }
   }
 
